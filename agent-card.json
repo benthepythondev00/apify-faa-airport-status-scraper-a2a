@@ -1,0 +1,86 @@
+{
+  "name": "FAA Airport Status Scraper - Delays and Closures",
+  "description": "Collect current FAA airport events including ground stops, delays, closures, runway configurations, arrival rates and event windows.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-faa-airport-status-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://apify.com/benthepythondev/faa-airport-status-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "faa.airport_status",
+      "name": "Get FAA airport status, delays and closures",
+      "description": "Run the FAA Airport Status Scraper Apify Actor and return normalized FAA NAS Status rows: airport_id, airport_name, latitude, longitude, event_types (ground_stop, ground_delay, airport_closure, free_form, arrival_delay, departure_delay, deicing), event_text, event_start, event_end, event_updated_at, arrival_rate, arrival_runways, departure_runways, configuration_updated_at, source and scraped_at. Maps directly to the Actor input schema: optional airportIds (comma-separated FAA airport codes such as ATL,EWR; empty for all active events) and maxResults from 1 to 1000 (default 3).",
+      "tags": [
+        "faa",
+        "airport-status",
+        "flight-delays",
+        "ground-stops",
+        "closures",
+        "aviation",
+        "apify"
+      ],
+      "examples": [
+        "Show FAA airport status for ATL and EWR",
+        "Get current FAA ground stops and delays, maxResults 25",
+        "{\"airportIds\": \"ATL,EWR\", \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "faa.status_summary",
+      "name": "Summarize FAA airport status events",
+      "description": "Run the same FAA airport status query and return deterministic aggregates computed only from the returned rows: result count, airports with a listed event type, event type counts, arrival rate count/min/max/mean/median, airports with arrival rate or runway configuration data, per-field missing value counts and the top 5 airports by arrival rate. No figure is estimated or invented.",
+      "tags": [
+        "faa",
+        "airport-status",
+        "aviation",
+        "delay-analysis",
+        "statistics",
+        "apify"
+      ],
+      "examples": [
+        "Summarize FAA airport status for ATL and EWR",
+        "Count ground stops and delays across active FAA events, maxResults 50",
+        "{\"skill\": \"faa.status_summary\", \"airportIds\": \"ATL,EWR\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-mabjZIqPQwgMl1a07-WKY6xIyGJc-faa-airport-status-scraper.png"
+}

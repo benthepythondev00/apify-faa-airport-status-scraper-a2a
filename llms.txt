@@ -1,0 +1,53 @@
+# FAA Airport Status Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the FAA Airport Status Scraper Apify Actor, returning normalized FAA NAS Status airport event rows and a deterministic status summary.
+
+## What it is
+
+FAA Airport Status Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/faa-airport-status-scraper. It returns current FAA airport events including ground stops, ground delays, closures, event windows, arrival rates, runway configurations and configuration update times. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `faa.airport_status`: return normalized FAA NAS Status airport event rows. Input is airportIds (optional comma-separated FAA codes such as ATL,EWR; empty for all active events) and maxResults (1 to 1000, default 3). Rows contain airport_id, airport_name, latitude, longitude, event_types, event_text, event_start, event_end, event_updated_at, arrival_rate, arrival_runways, departure_runways, configuration_updated_at, source and scraped_at.
+- `faa.status_summary`: run the same query and compute result count, airports with a listed event type, event type counts, arrival rate count/min/max/mean/median, airports with arrival rate or runway configuration data, per-field missing value counts and the top 5 airports by arrival rate from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-faa-airport-status-scraper-a2a.git
+cd apify-faa-airport-status-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Actor pricing on the Free plan: $0.002 per saved result row plus a $0.00005 Actor start fee; see the product page for live prices.
+- Product page and live pricing: https://apify.com/benthepythondev/faa-airport-status-scraper
+- Upstream source: https://nasstatus.faa.gov/
+- Source: https://github.com/benthepythondev00/apify-faa-airport-status-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"airportIds":"ATL,EWR","maxResults":25}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by the Federal Aviation Administration.

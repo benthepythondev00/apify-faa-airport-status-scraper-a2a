@@ -1,0 +1,199 @@
+[
+  {
+    "name": "FAA Airport Status Scraper - Delays and Closures",
+    "description": "Collect current FAA airport events including ground stops, delays, closures, runway configurations, arrival rates and event windows.",
+    "url": "https://apify-faa-airport-status-scraper-a2a.example.com/a2a",
+    "version": "1.0.1",
+    "capabilities": [
+      {
+        "name": "airport_status",
+        "description": "Return normalized FAA NAS Status airport event rows for the requested airport codes.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "airportIds": {
+              "type": "string",
+              "default": "",
+              "maxLength": 200,
+              "description": "Optional comma-separated FAA airport codes such as ATL,EWR. Leave empty for all active events."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum normalized FAA NAS Status records saved to the default dataset."
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One normalized FAA NAS Status record with fields airport_id, airport_name, latitude, longitude, event_types, event_text, event_start, event_end, event_updated_at, arrival_rate, arrival_runways, departure_runways, configuration_updated_at, source and scraped_at."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "status_summary",
+        "description": "Aggregate returned FAA airport status rows by event type, arrival rate, runway configuration and missing fields.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "airportIds": {
+              "type": "string",
+              "default": "",
+              "maxLength": 200,
+              "description": "Optional comma-separated FAA airport codes such as ATL,EWR. Leave empty for all active events."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum normalized FAA NAS Status records saved to the default dataset."
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "result_count": {
+                  "type": "integer"
+                },
+                "airports_with_events": {
+                  "type": "integer"
+                },
+                "event_type_counts": {
+                  "type": "object"
+                },
+                "arrival_rate": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "mean": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "median": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "airports_with_arrival_rate": {
+                  "type": "integer"
+                },
+                "airports_with_runway_config": {
+                  "type": "integer"
+                },
+                "missing_fields": {
+                  "type": "object"
+                },
+                "top_airports_by_arrival_rate": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "airport_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "airport_name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "arrival_rate": {
+                        "type": "number"
+                      },
+                      "event_types": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-mabjZIqPQwgMl1a07-WKY6xIyGJc-faa-airport-status-scraper.png",
+    "agent_card_url": "https://apify-faa-airport-status-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/faa-airport-status-scraper"
+  }
+]
